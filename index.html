@@ -9,9 +9,8 @@
   아직 채워야 할 곳 (파일에서 "TODO" 를 검색하세요)
   1. 사진: photo.jpg 를 이 파일과 같은 폴더에 올린 뒤 "사진" 주석을 따라 바꾸세요.
   2. GitHub 주소, CV (준비되면 주석을 풀어 주세요)
-  3. 연구 그림: 세 번째 테마의 그림 두 장 (Research 섹션의 주석 안에 틀이 있습니다)
-  4. 사이트 주소가 정해지면 head 의 canonical / og:url / og:image
-  5. 한글 이름, 졸업 후에도 쓸 이메일
+  3. 사이트 주소가 정해지면 head 의 canonical / og:url / og:image
+  4. 한글 이름, 졸업 후에도 쓸 이메일
   그림 파일은 이 파일 옆의 img 폴더에 있어야 합니다.
 -->
 
@@ -100,6 +99,7 @@
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   sub { line-height: 0; }
+  .bar { text-decoration: overline; }   /* 밀러 지수의 윗줄 */
 
   /* ── 상단 메뉴 ── */
   .nav {
@@ -181,6 +181,7 @@
   h3 { margin: 0 0 0.3rem; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 
   .theme + .theme { margin-top: 3.25rem; }
+  .theme h3 { margin-bottom: 0.45rem; font-size: 1.2rem; line-height: 1.35; letter-spacing: -0.01em; }   /* 테마 제목: 그림 제목(h4)보다 한 단계 크게 */
   .theme p { margin: 0; }
 
   /* 연구 그림: 두 장이 나란히 놓이고, 그림마다 아래에 작은 제목과 설명이 붙습니다 */
@@ -193,11 +194,6 @@
   .panel img { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 868; }
   .panel h4 { margin: 0.9rem 0 0.25rem; font-size: 0.95rem; line-height: 1.4; font-weight: 600; }
   .panel p { font-size: 0.95rem; }
-  .methods {
-    margin-top: 3.25rem; padding-top: 1.3rem; border-top: 1px solid var(--rule);
-    font-size: 0.95rem; color: var(--muted);
-  }
-  .methods b { color: var(--ink); font-weight: 600; }
 
   .aside { font-size: 0.95rem; color: var(--muted); }
   .group { margin: 2.6rem 0 1.3rem; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
@@ -234,6 +230,7 @@
     .lede { font-size: 1.25rem; }
     .section { grid-template-columns: minmax(0, 1fr); row-gap: 1.3rem; padding: 2.5rem 0; }
     .section h2 { position: static; }
+    .theme h3 { font-size: 1.125rem; }   /* 섹션 제목 바로 아래에 놓이므로 조금 작게 */
     .nav ul { gap: 1.2rem; }
   }
   @media (max-width: 36rem) {
@@ -363,22 +360,13 @@
             <figcaption>
               <h4>Machine learning force fields</h4>
               <p>
-                I am now training machine learning force fields to compute transport in these
-                disordered structures at length scales density functional theory cannot reach.
+                I am now training machine learning force fields to compute the thermoelectric
+                properties of these disordered structures at length scales density functional
+                theory cannot reach.
               </p>
             </figcaption>
           </figure>
         </div>
-      </div>
-
-      <div class="theme">
-        <h3>Charge transport from first principles</h3>
-        <!-- 투고 후: 핵심 결과 한 문장을 추가하세요. -->
-        <p>
-          I compute electrical conductivity from first principles by combining density
-          functional theory with the Boltzmann transport equation. My current case study
-          is a Cu/graphene system, and a manuscript is in preparation.
-        </p>
       </div>
 
       <div class="theme">
@@ -390,34 +378,38 @@
           on Pd/boron nitride nanotubes.
         </p>
 
-        <!-- 그림 두 장이 준비되면: 위 문단은 첫 문장(atomic scale 까지)만 남기고 아래 주석을 풀어 주세요.
-             그림은 밝은 화면용(light)과 어두운 화면용(dark) 두 벌을 img 폴더에 넣습니다.
         <div class="pair">
           <figure class="panel">
             <picture>
               <source srcset="img/dft-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="img/dft-light.webp" width="1100" height="868" loading="lazy" alt="[그림 설명]">
+              <img src="img/dft-light.webp" width="1100" height="868" loading="lazy"
+                   alt="The self-consistent cycle of density functional theory: the electron density builds the potential, and solving the Kohn–Sham equation updates the density.">
             </picture>
             <figcaption>
-              <h4>[Panel title]</h4>
-              <p>[One or two sentences.]</p>
+              <h4>Density functional theory</h4>
+              <p>
+                Each calculation solves the Kohn–Sham equations self-consistently to obtain
+                the electron density and total energy of an interface.
+              </p>
             </figcaption>
           </figure>
           <figure class="panel">
             <picture>
-              <source srcset="img/interface-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="img/interface-light.webp" width="1100" height="868" loading="lazy" alt="[그림 설명]">
+              <source srcset="img/zn-adsorption-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="img/zn-adsorption-light.webp" width="1100" height="868" loading="lazy"
+                   alt="A dimethylamine molecule adsorbed on a zinc surface slab, with the definition of the adsorption energy.">
             </picture>
             <figcaption>
-              <h4>[Panel title]</h4>
+              <h4>Adsorption on a zinc anode</h4>
               <p>
-                Hydrogen evolution on N-CNT/Co@MoS<sub>2</sub> and polymer-coated zinc anodes
-                (both as co-first author), and nitrogen reduction on Pd/boron nitride nanotubes.
+                Differences in total energy give the adsorption energy, a measure of how
+                strongly a molecule binds to a surface. The example is dimethylamine on
+                Zn (10<span class="bar">1</span>0), from my work on
+                <a href="https://doi.org/10.1002/eem2.12872">polymer-coated zinc anodes</a>.
               </p>
             </figcaption>
           </figure>
         </div>
-        -->
       </div>
 
       <!-- 포닥에서 하고 싶은 연구가 정리되면 주석을 풀고 작성하세요.
@@ -426,12 +418,6 @@
         <p>[The direction you plan to pursue as a postdoc, and why your thesis work prepares you for it.]</p>
       </div>
       -->
-
-      <p class="methods">
-        <b>Methods</b> Density functional theory (VASP), Boltzmann transport (BoltzTraP2),
-        machine learning force fields (MTP, NEP/GPUMD), thermal transport from molecular
-        dynamics (Green–Kubo, HNEMD), Bayesian active learning.
-      </p>
     </div>
   </section>
 
